@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazing Thailand - คู่มือท่องเที่ยวไทย</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+            url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-600 flex items-center gap-2">
+                <span>🇹🇭</span> ThaiTourism
+            </a>
+            <div class="hidden md:flex space-x-6 font-medium text-slate-600">
+                <a href="#destinations" class="hover:text-teal-600 transition">สถานที่ยอดนิยม</a>
+                <a href="#culture" class="hover:text-teal-600 transition">วัฒนธรรม & อาหาร</a>
+                <a href="#tips" class="hover:text-teal-600 transition">ข้อควรรู้</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg h-[450px] flex items-center justify-center text-center text-white px-4">
+        <div class="max-w-2xl">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">ค้นพบเสน่ห์เมืองไทย</h1>
+            <p class="text-lg md:text-xl text-slate-200 mb-8">รวมจุดหมายปลายทางสุดประทับใจ ตั้งแต่ขุนเขาภาคเหนือจรดทะเลใต้</p>
+            
+            <!-- Search Box -->
+            <div class="bg-white p-2 rounded-full shadow-lg flex items-center max-w-md mx-auto">
+                <input type="text" id="searchInput" placeholder="ค้นหาจังหวัด หรือสถานที่..." 
+                    class="w-full px-4 py-2 text-slate-800 rounded-l-full focus:outline-none">
+                <button onclick="filterPlaces()" class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2 rounded-full font-medium transition">
+                    ค้นหา
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="destinations" class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10" id="filterButtons">
+            <button onclick="filterByRegion('all')" class="filter-btn active bg-teal-600 text-white px-5 py-2 rounded-full text-sm font-medium transition">ทั้งหมด</button>
+            <button onclick="filterByRegion('north')" class="filter-btn bg-white text-slate-600 hover:bg-teal-50 px-5 py-2 rounded-full text-sm font-medium border transition">ภาคเหนือ</button>
+            <button onclick="filterByRegion('central')" class="filter-btn bg-white text-slate-600 hover:bg-teal-50 px-5 py-2 rounded-full text-sm font-medium border transition">ภาคกลาง</button>
+            <button onclick="filterByRegion('northeast')" class="filter-btn bg-white text-slate-600 hover:bg-teal-50 px-5 py-2 rounded-full text-sm font-medium border transition">ภาคอีสาน</button>
+            <button onclick="filterByRegion('south')" class="filter-btn bg-white text-slate-600 hover:bg-teal-50 px-5 py-2 rounded-full text-sm font-medium border transition">ภาคใต้</button>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div id="placesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-12">
+            <p class="text-slate-500 text-lg">ไม่พบสถานที่ท่องเที่ยวที่คุณค้นหา</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+        <p>© 2026 ThaiTourism Guide. สร้างด้วย HTML, Tailwind CSS และโฮสต์บน Vercel</p>
+    </footer>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        const destinations = [
+            {
+                name: "ดอยอินทนนท์",
+                province: "เชียงใหม่",
+                region: "north",
+                regionName: "ภาคเหนือ",
+                desc: "จุดสูงสุดแดนสยาม สัมผัสอากาศหนาวเย็นตลอดปี ชมทะเลหมอกและเส้นทางศึกษาธรรมชาติกิ่วแม่ปาน",
+                image: "https://images.unsplash.com/photo-1598970434795-0c54fe7c0648?auto=format&fit=crop&w=800&q=80",
+                tag: "ธรรมชาติ & ภูเขา"
+            },
+            {
+                name: "วัดอรุณราชวราราม",
+                province: "กรุงเทพมหานคร",
+                region: "central",
+                regionName: "ภาคกลาง",
+                desc: "พระปรางค์ริมแม่น้ำเจ้าพระยา โดดเด่นด้วยสถาปัตยกรรมประดับกระเบื้องเคลือบและเครื่องถ้วยเบญจรงค์",
+                image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80",
+                tag: "วัด & วัฒนธรรม"
+            },
+            {
+                name: "หมู่เกาะพีพี",
+                province: "กระบี่",
+                region: "south",
+                regionName: "ภาคใต้",
+                desc: "อัญมณีแห่งอันดามัน น้ำทะเลสีมรกตใสราวกระจก หาดทรายขาวละเอียด และจุดดำน้ำระดับโลก",
+                image: "https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=800&q=80",
+                tag: "ทะเล & เกาะ"
+            },
+            {
+                name: "อุทยานแห่งชาติเขาใหญ่",
+                province: "นครราชสีมา",
+                region: "northeast",
+                regionName: "ภาคอีสาน",
+                desc: "ผืนป่ามรดกโลกใกล้กรุง แหล่งรวมสัตว์ป่า น้ำตกเหวนรก และจุดชมวิวทิวทัศน์ที่สวยงาม",
+                image: "https://images.unsplash.com/photo-1504214208698-ea1916a2195a?auto=format&fit=crop&w=800&q=80",
+                tag: "อุทยานแห่งชาติ"
+            },
+            {
+                name: "อุทยานประวัติศาสตร์สุโขทัย",
+                province: "สุโขทัย",
+                region: "north",
+                regionName: "ภาคเหนือ",
+                desc: "ย้อนรอยอารยธรรมรุ่งเรืองแห่งแรกของไทย ปั่นจักรยานชมโบราณสถานและพระพุทธรูปปางลีลา",
+                image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+                tag: "ประวัติศาสตร์"
+            },
+            {
+                name: "เขาสก (เขื่อนเชี่ยวหลาน)",
+                province: "สุราษฎร์ธานี",
+                region: "south",
+                regionName: "ภาคใต้",
+                desc: "กุ้ยหลินเมืองไทย นอนแพริมน้ำท่ามกลางภูเขาหินปูนสลับซับซ้อนและสายหมอกยามเช้า",
+                image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80",
+                tag: "ธรรมชาติ & แพริมน้ำ"
+            }
+        ];
+
+        let currentRegion = 'all';
+
+        function renderCards(data) {
+            const grid = document.getElementById('placesGrid');
+            const emptyState = document.getElementById('emptyState');
+            grid.innerHTML = '';
+
+            if (data.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            data.forEach(place => {
+                const card = `
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 flex flex-col">
+                        <div class="relative h-52">
+                            <img src="${place.image}" alt="${place.name}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-teal-600/90 text-white text-xs font-medium px-3 py-1 rounded-full">
+                                ${place.regionName}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="text-xs text-teal-600 font-semibold mb-1">${place.tag} • จ.${place.province}</div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">${place.name}</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">${place.desc}</p>
+                            </div>
+                            <button onclick="alert('หน้ารายละเอียดของ: ${place.name} (สามารถเพิ่มหน้า Modal หรือลิงก์ไปหน้าย่อยได้)')" 
+                                class="w-full py-2 border border-teal-600 text-teal-600 hover:bg-teal-600 hover:text-white rounded-lg text-sm font-medium transition">
+                                ดูรายละเอียด
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function filterByRegion(region) {
+            currentRegion = region;
+            
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-600', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+            event.target.classList.remove('bg-white', 'text-slate-600');
+            event.target.classList.add('bg-teal-600', 'text-white');
+
+            filterPlaces();
+        }
+
+        function filterPlaces() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = destinations.filter(place => {
+                const matchRegion = currentRegion === 'all' || place.region === currentRegion;
+                const matchKeyword = place.name.toLowerCase().includes(keyword) || 
+                                     place.province.toLowerCase().includes(keyword) ||
+                                     place.desc.toLowerCase().includes(keyword);
+                return matchRegion && matchKeyword;
+            });
+            renderCards(filtered);
+        }
+
+        // Real-time search listener
+        document.getElementById('searchInput').addEventListener('input', filterPlaces);
+
+        // Initial render
+        renderCards(destinations);
+    </script>
+</body>
+</html>
